@@ -42,7 +42,7 @@ public class Journey {
         this.emissionFactor = emissionFactor;
     }
     
-    public double calculateEmission(){
+    public double calculateEmissions(){
         return distanceKm * emissionFactor; 
     }
     
