@@ -48,6 +48,8 @@ public class TransportForm extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         searchTransport = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
+        JourneyDelete = new javax.swing.JComboBox<>();
+        btnDeleteJourney = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -95,6 +97,9 @@ public class TransportForm extends javax.swing.JFrame {
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
+        btnDeleteJourney.setText("Delete Journey");
+        btnDeleteJourney.addActionListener(this::btnDeleteJourneyActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -113,38 +118,44 @@ public class TransportForm extends javax.swing.JFrame {
                         .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 284, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
+                        .addContainerGap(33, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGap(72, 72, 72)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel4)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addGap(50, 50, 50)
+                                            .addComponent(jLabel3)))
+                                    .addGap(18, 18, 18)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(DistanceKM, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(emission, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                    .addComponent(jLabel6)
+                                    .addGap(18, 18, 18)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(btnAddJourney)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(jLabel5)
+                                            .addGap(26, 26, 26)
+                                            .addComponent(passenger, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(searchTransport, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(18, 18, 18)
+                                            .addComponent(btnSearch)))))
+                            .addComponent(jScrollPane1))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(94, 94, 94)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel4)
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addGap(50, 50, 50)
-                                                .addComponent(jLabel3)))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(DistanceKM, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(emission, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addGap(18, 18, 18)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(btnAddJourney)
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addComponent(jLabel5)
-                                                .addGap(26, 26, 26)
-                                                .addComponent(passenger, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addComponent(searchTransport, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addGap(18, 18, 18)
-                                                .addComponent(btnSearch)))))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnViewJourneys)
-                                .addGap(89, 89, 89)))))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnViewJourneys))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(16, 16, 16)
+                                .addComponent(JourneyDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnDeleteJourney)))
+                        .addGap(20, 20, 20)))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
                 .addGap(144, 144, 144)
@@ -185,9 +196,17 @@ public class TransportForm extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(searchTransport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSearch))
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(33, 33, 33)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(JourneyDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnDeleteJourney))
+                        .addGap(38, 38, 38))))
         );
 
         pack();
@@ -244,6 +263,7 @@ this.dispose();// TODO add your handling code here:
         }
         
         manager.addJourney(journey); //adding journey to manager list
+        updateJourneyDelete(); //every added journey is also deletable
         
         
         double emissions = journey.calculateEmissions(); //display calculatuon of journey emission
@@ -307,6 +327,35 @@ this.dispose();// TODO add your handling code here:
         
     }//GEN-LAST:event_btnSearchActionPerformed
 
+    private void btnDeleteJourneyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteJourneyActionPerformed
+        // TODO add your handling code here:
+        int selectedIndex = JourneyDelete.getSelectedIndex(); //position selected in combobox
+        
+        java.util.ArrayList<Journey> journeys = manager.getJourneys();
+        
+        //delete journey checker
+        if(selectedIndex < 0 || selectedIndex >= journeys.size()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Choose a journey to delete.");
+            return;
+        }
+        //Journey is deleted at position picked
+        Journey selectedJourney = journeys.get(selectedIndex);
+        boolean removed = manager.delJourney(selectedJourney);
+        
+        if (removed){
+            updateJourneyDelete();
+            
+            //update result 
+            journeyResults.setText("Journey is deleted, click View Journeys to refresh.");
+            
+        }else{
+            javax.swing.JOptionPane.showMessageDialog(this, "Journey could not be deleted.");
+            
+        }
+        
+        
+    }//GEN-LAST:event_btnDeleteJourneyActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -332,10 +381,27 @@ this.dispose();// TODO add your handling code here:
         java.awt.EventQueue.invokeLater(() -> new TransportForm().setVisible(true));
     }
 
+    private void updateJourneyDelete(){
+        JourneyDelete.removeAllItems(); //Clear the old options
+        
+        int number = 1; //create and declaring variable number starting with 1
+        
+        //adding each stored journey
+        for (Journey journey : manager.getJourneys()){
+            JourneyDelete.addItem(
+                number + " - " +journey.getTransportType()
+                + " - " +journey.getDistanceKm() + " km"
+            );
+            
+            number++;
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField DistanceKM;
+    private javax.swing.JComboBox<String> JourneyDelete;
     private javax.swing.JButton TransportOptions;
     private javax.swing.JButton btnAddJourney;
+    private javax.swing.JButton btnDeleteJourney;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnViewJourneys;
     private javax.swing.JTextField emission;
