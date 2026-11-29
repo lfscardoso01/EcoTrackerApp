@@ -43,9 +43,10 @@ public class Journey {
     }
     
     public double calculateEmissions(){
+        
+        if ("Walking".equalsIgnoreCase(transportType) || "Bike".equalsIgnoreCase(transportType)){ //makes an exception for Walking and Bike transport due to the fact they will not emit CO2
+            return 0;
+        }
         return distanceKm * emissionFactor; 
     }
-    
-    
-    
-}
+ }

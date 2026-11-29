@@ -10,12 +10,18 @@
 public class TransportOptions extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TransportOptions.class.getName());
+    private TransportForm transportForm;
 
     /**
      * Creates new form TransportOptions
      */
     public TransportOptions() {
         initComponents();
+    }
+    
+    public TransportOptions(TransportForm transportForm){
+        this();
+        this.transportForm = transportForm;
     }
 
     /**
@@ -27,6 +33,7 @@ public class TransportOptions extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jTextField1 = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         distance = new javax.swing.JTextField();
@@ -47,6 +54,8 @@ public class TransportOptions extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         result = new javax.swing.JTextField();
 
+        jTextField1.setText("jTextField1");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("Compare transports CO2 emissions!");
@@ -61,6 +70,7 @@ public class TransportOptions extends javax.swing.JFrame {
         jLabel3.setText("Transport 1:");
 
         Transport1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Train", "Car", "Bus", "Bike", "Airplane", "Walking" }));
+        Transport1.addActionListener(this::Transport1ActionPerformed);
 
         jLabel4.setText("Transport 2:");
 
@@ -196,8 +206,12 @@ public class TransportOptions extends javax.swing.JFrame {
     }//GEN-LAST:event_distanceActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-new TransportForm().setVisible(true);
-this.dispose();// TODO add your handling code here:
+        if(transportForm != null){
+            transportForm.setVisible(true);
+        }else{
+            new TransportForm().setVisible(true);
+        }
+        this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void emission1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emission1ActionPerformed
@@ -281,6 +295,14 @@ this.dispose();// TODO add your handling code here:
         }
     }//GEN-LAST:event_compareButtonActionPerformed
 
+    private void Transport1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Transport1ActionPerformed
+        // TODO add your handling code here:
+        
+
+        
+ 
+    }//GEN-LAST:event_Transport1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -323,6 +345,7 @@ this.dispose();// TODO add your handling code here:
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField passenger1;
     private javax.swing.JTextField passenger2;
     private javax.swing.JTextField result;
