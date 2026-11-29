@@ -1,9 +1,19 @@
 package water;
 
 
+// Opens the main menu and the history screen.
 import app.EcoTracker;
 import water.WaterHistoryForm;
+
+// Shows messages to the user.
 import javax.swing.JOptionPane;
+
+// Checks dates and their format.
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -14,19 +24,19 @@ import javax.swing.JOptionPane;
  * @author lfscardoso
  */
 public class WaterActivityForm extends javax.swing.JFrame {
-    // Keeps the records when the water screens are reopened.
-private static WaterActivityManager manager =
+// Uses the same list when the water screen is opened again.
+    private static WaterActivityManager manager =
         new WaterActivityManager();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(WaterActivityForm.class.getName());
 
-    /**
-     * Creates new form WaterActivityForm
-     */
     public WaterActivityForm() {
-        initComponents();
-        updateHotWaterFields();
-    }
+    // Creates the fields and buttons.
+    initComponents();
+
+    // Sets the heating fields for the selected water type.
+    updateHotWaterFields();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -244,8 +254,8 @@ private static WaterActivityManager manager =
 
     private void comboLb5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboLb5ActionPerformed
         // TODO add your handling code here:
-        
-        updateHotWaterFields();
+    // Updates the heating fields when the user changes the water type.
+    updateHotWaterFields();
         
     }//GEN-LAST:event_comboLb5ActionPerformed
 
@@ -255,14 +265,20 @@ private static WaterActivityManager manager =
 
     private void homeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeButtonActionPerformed
         // TODO add your handling code here:
-        new EcoTracker().setVisible(true);
-        dispose();
+        // Opens the main menu.
+    new EcoTracker().setVisible(true);
+
+    // Closes the current window.
+    dispose();
     }//GEN-LAST:event_homeButtonActionPerformed
 
     private void ReportsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButtonActionPerformed
         // TODO add your handling code here:
-        new WaterHistoryForm().setVisible(true);
-        dispose();
+       // Opens the history and reports screen.
+    new WaterHistoryForm().setVisible(true);
+
+    // Closes the current window.
+    dispose();
     }//GEN-LAST:event_ReportsButtonActionPerformed
 
     private void textLb2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textLb2ActionPerformed
@@ -271,51 +287,97 @@ private static WaterActivityManager manager =
 
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
         // TODO add your handling code here:
-    // Reads the values entered in the form.
-    int id = Integer.parseInt(textLb1.getText());
-    
-    // Prevents duplicate record IDs.
-    if (manager.searchActivity(id) != null) {
+    try {
+    // Gets the ID entered by the user.
+    int id = Integer.parseInt(textLb1.getText().trim());
+
+    // Gets the date.
+    String date = textLb2.getText().trim();
+
+    // Gets the duration and water volume.
+    double duration = Double.parseDouble(textLb3.getText().trim());
+    double volume = Double.parseDouble(textLb4.getText().trim());
+
+    // These values must be greater than zero.
+    if (id <= 0 || duration <= 0 || volume <= 0) {
         JOptionPane.showMessageDialog(
-                this, "This ID already exists. Enter another ID.");
+                this, "ID, duration and volume must be greater than zero.");
         return;
     }
-    
-    String date = textLb2.getText();
-    double duration = Double.parseDouble(textLb3.getText());
-    double volume = Double.parseDouble(textLb4.getText());
-    
+
+    // Checks if another record already has this ID.
+    if (manager.searchActivity(id) != null) {
+        JOptionPane.showMessageDialog(this, "This ID already exists.");
+        return;
+    }
+
+    // Sets the date format used in the application.
+    DateTimeFormatter format = DateTimeFormatter
+            .ofPattern("dd-MM-uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
+
+    // Checks if the date is valid.
+    LocalDate.parse(date, format);
+
+    // Will hold the cold or hot water record.
     WaterActivity activity;
 
-    
-    // Checks if Hot water is selected.
+    // Checks if the user selected hot water.
     if ("Hot water".equals(comboLb5.getSelectedItem())) {
 
-        // Reads the temperatures and emission factor.
+        // Gets the water temperatures.
         double initialTemperature =
-                Double.parseDouble(textLb6.getText());
+                Double.parseDouble(textLb6.getText().trim());
 
         double finalTemperature =
-                Double.parseDouble(textLb7.getText());
+                Double.parseDouble(textLb7.getText().trim());
 
+        // Gets the emission factor.
         double emissionFactor =
-                Double.parseDouble(textLb8.getText());
+                Double.parseDouble(textLb8.getText().trim());
 
-        // Creates a hot water record.
+        // Checks if the heating values are suitable.
+        if (initialTemperature < 0
+                || finalTemperature > 100
+                || finalTemperature < initialTemperature
+                || emissionFactor < 0) {
+
+            JOptionPane.showMessageDialog(
+                    this, "Check the heating values: temperatures from 0 to 100 C, "
+                            + "final temperature at least equal to initial, "
+                            + "and a non-negative emission factor.");
+            return;
+        }
+
+        // Creates the hot water record.
         activity = new HotWaterActivity(
                 id, date, duration, volume,
                 initialTemperature, finalTemperature, emissionFactor);
 
     } else {
 
-        // Creates a cold water record.
+        // Creates the cold water record.
         activity = new WaterActivity(id, date, duration, volume);
     }
 
-        // Adds the object to the list.
-        manager.addActivity(activity);
+    // Adds the record to the list.
+    manager.addActivity(activity);
 
-       JOptionPane.showMessageDialog(this, "Record added successfully.");
+    // Tells the user that the record was added.
+    JOptionPane.showMessageDialog(this, "Record added successfully.");
+
+} catch (NumberFormatException ex) {
+
+    // Shows a message if a number is missing or incorrect.
+    JOptionPane.showMessageDialog(
+            this, "Fill in the numeric fields correctly. Use a dot for decimals.");
+
+} catch (DateTimeParseException ex) {
+
+    // Shows a message if the date is missing or incorrect.
+    JOptionPane.showMessageDialog(
+            this, "Enter a valid date in DD-MM-YYYY format.");
+}
 
 
     }//GEN-LAST:event_addButtonActionPerformed
@@ -327,36 +389,42 @@ private static WaterActivityManager manager =
     private void deleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteButtonActionPerformed
         // TODO add your handling code here:
     try {
-    // Reads the ID from the delete field.
+    // Gets the ID entered by the user.
     int id = Integer.parseInt(textDel.getText().trim());
 
-    // Tries to delete the record.
+    // Asks the manager to delete the record.
     boolean deleted = manager.deleteActivity(id);
 
     if (deleted) {
+        // Confirms that the record was deleted.
         JOptionPane.showMessageDialog(
                 this, "Record deleted successfully.");
     } else {
+        // Tells the user that the record was not found.
         JOptionPane.showMessageDialog(
                 this, "Record not found.");
     }
 
 } catch (NumberFormatException ex) {
+    // Shows a message if the ID is missing or incorrect.
     JOptionPane.showMessageDialog(
             this, "Enter a valid record ID.");
 }
     }//GEN-LAST:event_deleteButtonActionPerformed
 
     private void updateHotWaterFields() {
+    // Checks if the user selected hot water.
     boolean hotWater =
             "Hot water".equals(comboLb5.getSelectedItem());
 
+    // Allows the user to enter heating values only for hot water.
     textLb6.setEnabled(hotWater);
     textLb7.setEnabled(hotWater);
     textLb8.setEnabled(hotWater);
 }
-        // Gives the history screen access to the same manager.
+
     public static WaterActivityManager getManager() {
+    // Lets the history screen use the same manager and records.
         return manager;
 }
     
@@ -382,8 +450,10 @@ private static WaterActivityManager manager =
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new WaterActivityForm().setVisible(true));
-    }
+      // Opens the water registration window.
+    java.awt.EventQueue.invokeLater(
+            () -> new WaterActivityForm().setVisible(true));
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton ReportsButton;

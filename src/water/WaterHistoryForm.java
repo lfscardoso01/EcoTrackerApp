@@ -17,7 +17,8 @@ public class WaterHistoryForm extends javax.swing.JFrame {
      * Creates new form WaterHistoryForm
      */
     public WaterHistoryForm() {
-        initComponents();
+      // Creates the fields and buttons.
+    initComponents();
     }
 
     /**
@@ -167,43 +168,49 @@ public class WaterHistoryForm extends javax.swing.JFrame {
 
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
         // TODO add your handling code here:
-        new WaterActivityForm().setVisible(true);
-dispose();
+    // Opens the water registration screen.
+    new WaterActivityForm().setVisible(true);
+
+    // Closes the history screen.
+    dispose();
     }//GEN-LAST:event_backButtonActionPerformed
 
     private void recordsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_recordsButtonActionPerformed
         // TODO add your handling code here:
-        // Displays the records stored in the shared manager.
+    // Shows all records from the same list used by the registration screen.
     jTextArea1.setText(
-        WaterActivityForm.getManager().displayActivities()
-);
+            WaterActivityForm.getManager().displayActivities());
     }//GEN-LAST:event_recordsButtonActionPerformed
 
     private void generateButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_generateButtonActionPerformed
         // TODO add your handling code here:
        try {
-        // Reads the report dates.
+        // Gets the dates entered by the user.
         String startDate = textLb1.getText().trim();
         String endDate = textLb2.getText().trim();
 
+        // Both dates are needed to create the report.
         if (startDate.isEmpty() || endDate.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(
                     this, "Enter the start and end dates.");
             return;
         }
 
-        // Generates and displays the report.
+        // Asks the manager to create the report for this period.
         String report = WaterActivityForm.getManager()
                 .generateReport(startDate, endDate);
 
+        // Shows the report in the text area.
         jTextArea1.setText(report);
 
     } catch (java.time.format.DateTimeParseException ex) {
+        // Shows a message if an entered or saved date is incorrect.
         javax.swing.JOptionPane.showMessageDialog(
                 this, "Check the report dates and recorded activity dates. "
                         + "Use valid dates in DD-MM-YYYY format.");
 
     } catch (IllegalArgumentException ex) {
+        // Shows the manager's message if the dates are in the wrong order.
         javax.swing.JOptionPane.showMessageDialog(
                 this, ex.getMessage());
     }
@@ -211,21 +218,24 @@ dispose();
 
     private void searchButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchButtonActionPerformed
         // TODO add your handling code here:
-            try {
-        // Reads the ID entered by the user.
+         try {
+        // Gets the ID entered by the user.
         int id = Integer.parseInt(searchText.getText().trim());
 
-        // Searches the shared list.
+        // Asks the manager to find the record.
         WaterActivity activity =
                 WaterActivityForm.getManager().searchActivity(id);
 
         if (activity != null) {
+            // Shows the details of the record.
             jTextArea1.setText(activity.displayInfo());
         } else {
+            // Tells the user that the record was not found.
             jTextArea1.setText("Record not found.");
         }
 
     } catch (NumberFormatException ex) {
+        // Shows a message if the ID is missing or incorrect.
         javax.swing.JOptionPane.showMessageDialog(
                 this, "Enter a valid record ID.");
     }
@@ -233,37 +243,45 @@ dispose();
 
     private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
         // TODO add your handling code here:
-        try {
-    WaterActivityForm.getManager().saveToFile();
+      try {
+        // Asks the manager to save all records to the file.
+        WaterActivityForm.getManager().saveToFile();
 
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Records saved successfully.");
+        // Confirms that the records were saved.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Records saved successfully.");
 
-} catch (java.io.IOException ex) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Could not save the file: " + ex.getMessage());
-}
+    } catch (java.io.IOException ex) {
+        // Shows a message if the records could not be saved.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Could not save the file: " + ex.getMessage());
+    }
     }//GEN-LAST:event_saveButtonActionPerformed
 
     private void loadButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loadButtonActionPerformed
         // TODO add your handling code here:
         try {
-    WaterActivityForm.getManager().loadFromFile();
+        // Asks the manager to read the saved records.
+        WaterActivityForm.getManager().loadFromFile();
 
-    jTextArea1.setText(
-            WaterActivityForm.getManager().displayActivities());
+        // Shows the records that were loaded.
+        jTextArea1.setText(
+                WaterActivityForm.getManager().displayActivities());
 
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Records loaded successfully.");
+        // Confirms that the records were loaded.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Records loaded successfully.");
 
-} catch (java.io.FileNotFoundException ex) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "No saved file found. Save some records first.");
+    } catch (java.io.FileNotFoundException ex) {
+        // Explains what to do if no saved file exists.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "No saved file found. Save some records first.");
 
-} catch (java.io.IOException | ClassNotFoundException ex) {
-    javax.swing.JOptionPane.showMessageDialog(
-            this, "Could not load the file: " + ex.getMessage());
-}
+    } catch (java.io.IOException | ClassNotFoundException ex) {
+        // Shows a message if the file could not be read.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Could not load the file: " + ex.getMessage());
+    }
     }//GEN-LAST:event_loadButtonActionPerformed
 
 
@@ -288,8 +306,9 @@ dispose();
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new WaterHistoryForm().setVisible(true));
+    // Opens the history and reports screen.
+    java.awt.EventQueue.invokeLater(
+            () -> new WaterHistoryForm().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
