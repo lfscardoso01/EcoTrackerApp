@@ -34,22 +34,44 @@ public class EcoTracker extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
         TextLb1 = new javax.swing.JLabel();
         waterButton = new javax.swing.JButton();
         TransportButton = new javax.swing.JButton();
         eletricityButton = new javax.swing.JButton();
 
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("EcoTracker — Main Menu");
+        setBackground(new java.awt.Color(255, 255, 255));
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
-        TextLb1.setText("EcoTracker App");
+        TextLb1.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
+        TextLb1.setText("EcoTracker");
 
+        waterButton.setBackground(new java.awt.Color(29, 78, 216));
+        waterButton.setForeground(new java.awt.Color(255, 255, 255));
         waterButton.setText("Water");
         waterButton.addActionListener(this::waterButtonActionPerformed);
 
+        TransportButton.setBackground(new java.awt.Color(21, 128, 61));
+        TransportButton.setForeground(new java.awt.Color(255, 255, 255));
         TransportButton.setText("Transport");
         TransportButton.addActionListener(this::TransportButtonActionPerformed);
 
-        eletricityButton.setText("Eletricity");
+        eletricityButton.setBackground(new java.awt.Color(161, 98, 7));
+        eletricityButton.setForeground(new java.awt.Color(255, 255, 255));
+        eletricityButton.setText("Electricity");
         eletricityButton.addActionListener(this::eletricityButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -57,31 +79,35 @@ public class EcoTracker extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addComponent(waterButton)
-                .addGap(44, 44, 44)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(TextLb1)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(TransportButton)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
-                        .addComponent(eletricityButton)
-                        .addGap(27, 27, 27))))
+                .addGap(126, 126, 126)
+                .addComponent(TextLb1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(waterButton, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addComponent(TransportButton)
+                .addGap(43, 43, 43)
+                .addComponent(eletricityButton)
+                .addContainerGap())
         );
+
+        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {TransportButton, eletricityButton, waterButton});
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(TextLb1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(84, 84, 84)
+                .addGap(25, 25, 25)
+                .addComponent(TextLb1)
+                .addGap(45, 45, 45)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(waterButton)
-                    .addComponent(TransportButton)
+                    .addComponent(waterButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TransportButton, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(eletricityButton))
-                .addContainerGap(66, Short.MAX_VALUE))
+                .addContainerGap(43, Short.MAX_VALUE))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {TransportButton, eletricityButton, waterButton});
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -134,6 +160,7 @@ dispose();
     private javax.swing.JLabel TextLb1;
     private javax.swing.JButton TransportButton;
     private javax.swing.JButton eletricityButton;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JButton waterButton;
     // End of variables declaration//GEN-END:variables
 }
