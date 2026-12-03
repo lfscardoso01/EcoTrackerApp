@@ -71,6 +71,7 @@ public class HotWaterActivity extends WaterActivity implements CarbonCalculate {
     }
 
     // Estimates emissions using the heating energy and emission factor.
+    @Override
     public double calculateCarbonEmissions() {
         return calculateHeatingEnergy() * emissionFactor;
     }

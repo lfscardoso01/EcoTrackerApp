@@ -10,5 +10,7 @@ package water;
  */
 public interface CarbonCalculate {
     
+    // Classes using this interface must provide this method.
+    double calculateCarbonEmissions();
     
 }
