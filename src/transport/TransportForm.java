@@ -15,6 +15,9 @@ import transport.TransportOptions;
  */
 public class TransportForm extends javax.swing.JFrame {
     
+    private final ManageJourneys manager = new ManageJourneys();
+    //stores journeys that were added on the form
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TransportForm.class.getName());
 
     /**
@@ -44,6 +47,16 @@ public class TransportForm extends javax.swing.JFrame {
         passenger = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
         TransportOptions = new javax.swing.JButton();
+        btnAddJourney = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        journeyResults = new javax.swing.JTextArea();
+        btnViewJourneys = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        searchTransport = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        JourneyDelete = new javax.swing.JComboBox<>();
+        btnDeleteJourney = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -73,46 +86,92 @@ public class TransportForm extends javax.swing.JFrame {
         TransportOptions.setText("Transport Options");
         TransportOptions.addActionListener(this::TransportOptionsActionPerformed);
 
+        btnAddJourney.setText("Add Journey");
+        btnAddJourney.addActionListener(this::btnAddJourneyActionPerformed);
+
+        journeyResults.setEditable(false);
+        journeyResults.setColumns(20);
+        journeyResults.setRows(5);
+        jScrollPane1.setViewportView(journeyResults);
+
+        btnViewJourneys.setText("View Journeys");
+        btnViewJourneys.addActionListener(this::btnViewJourneysActionPerformed);
+
+        jLabel6.setText("Filter by transport:");
+
+        searchTransport.addActionListener(this::searchTransportActionPerformed);
+
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        btnDeleteJourney.setText("Delete Journey");
+        btnDeleteJourney.addActionListener(this::btnDeleteJourneyActionPerformed);
+
+        jLabel7.setText("If transport chosen is Bike or Walking, type N/A ");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(235, 235, 235)
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jButton1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(TransportOptions))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(layout.createSequentialGroup()
-                                    .addGap(109, 109, 109)
+                                    .addGap(72, 72, 72)
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                        .addComponent(jLabel4)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addGap(50, 50, 50)
+                                            .addComponent(jLabel3)))
+                                    .addGap(18, 18, 18)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(DistanceKM, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(emission, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                    .addComponent(jLabel6)
+                                    .addGap(18, 18, 18)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(btnAddJourney)
+                                        .addGroup(layout.createSequentialGroup()
                                             .addComponent(jLabel5)
                                             .addGap(26, 26, 26)
                                             .addComponent(passenger, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGroup(layout.createSequentialGroup()
-                                            .addComponent(jLabel4)
+                                            .addComponent(searchTransport, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addGap(18, 18, 18)
-                                            .addComponent(emission, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                                .addGroup(layout.createSequentialGroup()
-                                    .addGap(159, 159, 159)
-                                    .addComponent(jLabel3)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(DistanceKM, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(101, 101, 101)
-                                .addComponent(jLabel2)
-                                .addGap(26, 26, 26)
-                                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(147, 147, 147)
-                                .addComponent(jLabel1)))
-                        .addGap(0, 62, Short.MAX_VALUE)))
-                .addContainerGap())
+                                            .addComponent(btnSearch)))))
+                            .addComponent(jScrollPane1)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(101, 101, 101)
+                        .addComponent(jLabel2)
+                        .addGap(26, 26, 26)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jButton1)
+                        .addGap(117, 117, 117)
+                        .addComponent(TransportOptions)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnViewJourneys))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(10, 10, 10)
+                        .addComponent(JourneyDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnDeleteJourney))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel7)))
+                .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -123,7 +182,7 @@ public class TransportForm extends javax.swing.JFrame {
                     .addComponent(TransportOptions))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel1)
-                .addGap(35, 35, 35)
+                .addGap(59, 59, 59)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2))
@@ -134,12 +193,32 @@ public class TransportForm extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(emission, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(emission, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(passenger, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(58, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAddJourney)
+                    .addComponent(btnViewJourneys))
+                .addGap(32, 32, 32)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(searchTransport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(33, 33, 33)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(JourneyDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnDeleteJourney))
+                        .addGap(38, 38, 38))))
         );
 
         pack();
@@ -168,9 +247,127 @@ public class TransportForm extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void TransportOptionsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TransportOptionsActionPerformed
-new TransportOptions().setVisible(true); 
-this.dispose();// TODO add your handling code here:
+new TransportOptions(this).setVisible(true); //open comparison screen and keep the form journey in memory
+this.setVisible(false);// hide the form, will be shown again when user returns
     }//GEN-LAST:event_TransportOptionsActionPerformed
+
+    private void btnAddJourneyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddJourneyActionPerformed
+    // TODO add your handling code here:
+    try{
+        //reading values inputted in the form (transport, distance, factor)
+        String transport = (String)jComboBox1.getSelectedItem();
+        double distance = Double.parseDouble(DistanceKM.getText().trim());
+        double factor = Double.parseDouble(emission.getText().trim());
+        
+        //invalid input halding
+        if (!Double.isFinite(distance) || distance <= 0 || !Double.isFinite(factor) || factor < 0){ //will not allow non-finite numbers as well as distances of zero or lesser than zero and emission factor lesser than 0
+            throw new IllegalArgumentException("Distance must be greater then zero // Emission factor must at least zero or greater");
+            
+        }
+        
+        Journey journey;
+        
+        if("Car".equalsIgnoreCase(transport)){ //if it is a car, use CarJourney, emissions divided by occupants
+            int occupants = Integer.parseInt(passenger.getText().trim());
+            journey = new CarJourney(distance, factor, occupants);
+        }else{
+            journey = new Journey(transport, distance, factor); //if it is NOT a car, use Journey
+        }
+        
+        manager.addJourney(journey); //adding journey to manager list
+        updateJourneyDelete(); //every added journey is also deletable
+        
+        
+        double emissions = journey.calculateEmissions(); //display calculatuon of journey emission
+        
+        javax.swing.JOptionPane.showMessageDialog(this, "New journey added, emissions: " +emissions + " kg CO2 per person.");
+    } catch(IllegalArgumentException error){ //show an error message incase input is invalid
+        javax.swing.JOptionPane.showMessageDialog(this, error.getMessage());
+    }
+    }//GEN-LAST:event_btnAddJourneyActionPerformed
+
+    private void btnViewJourneysActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewJourneysActionPerformed
+        // TODO add your handling code here:
+        
+        journeyResults.setText(""); //clear the old result
+        
+        //display output
+        if(manager.getJourneys().isEmpty()){
+            journeyResults.setText("No journeys added.");
+        }else{
+            for(Journey journey : manager.getJourneys()){
+                journeyResults.append(
+                "Transport: " +journey.getTransportType()
+                + "\nDistance: "+journey.getDistanceKm() + " KM"
+                + "\nEmissions: "+journey.calculateEmissions()
+                + " kg CO2 per person\n");
+            }
+            
+        }
+    }//GEN-LAST:event_btnViewJourneysActionPerformed
+
+    private void searchTransportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTransportActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchTransportActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+        String transport = searchTransport.getText().trim(); //Read transport input
+        
+        if(transport.isEmpty()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Enter a type of transport to search");
+            return;
+            
+        }
+        java.util.ArrayList<Journey> results = manager.searchJourneys(transport); //find matching journeys
+        
+        
+        journeyResults.setText("");
+        
+        if(results.isEmpty()){
+            journeyResults.setText("No matching journeys found.");
+        }else{
+            for(Journey journey : results){
+                journeyResults.append(
+                "Transport: "+journey.getTransportType()
+                +"\nDistance: "+journey.getDistanceKm() +" km"
+                +"\nEmissions: "+journey.calculateEmissions()
+                +" kg CO2 per person\n");
+            }
+        }
+        
+        
+        
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnDeleteJourneyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteJourneyActionPerformed
+        // TODO add your handling code here:
+        int selectedIndex = JourneyDelete.getSelectedIndex(); //position selected in combobox
+        
+        java.util.ArrayList<Journey> journeys = manager.getJourneys();
+        
+        //delete journey checker
+        if(selectedIndex < 0 || selectedIndex >= journeys.size()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Choose a journey to delete.");
+            return;
+        }
+        //Journey is deleted at position picked
+        Journey selectedJourney = journeys.get(selectedIndex);
+        boolean removed = manager.delJourney(selectedJourney);
+        
+        if (removed){
+            updateJourneyDelete();
+            
+            //update result 
+            journeyResults.setText("Journey is deleted, click View Journeys to refresh.");
+            
+        }else{
+            javax.swing.JOptionPane.showMessageDialog(this, "Journey could not be deleted.");
+            
+        }
+        
+        
+    }//GEN-LAST:event_btnDeleteJourneyActionPerformed
 
     /**
      * @param args the command line arguments
@@ -197,9 +394,29 @@ this.dispose();// TODO add your handling code here:
         java.awt.EventQueue.invokeLater(() -> new TransportForm().setVisible(true));
     }
 
+    private void updateJourneyDelete(){ // --- re-makes dropdown in the same order as the manager's journey list
+        JourneyDelete.removeAllItems(); //Clear the old options
+        
+        int number = 1; //create and declaring variable number starting with 1
+        
+        //adding each stored journey
+        for (Journey journey : manager.getJourneys()){
+            JourneyDelete.addItem(
+                number + " - " +journey.getTransportType()
+                + " - " +journey.getDistanceKm() + " km"
+            );
+            
+            number++;
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField DistanceKM;
+    private javax.swing.JComboBox<String> JourneyDelete;
     private javax.swing.JButton TransportOptions;
+    private javax.swing.JButton btnAddJourney;
+    private javax.swing.JButton btnDeleteJourney;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnViewJourneys;
     private javax.swing.JTextField emission;
     private javax.swing.JButton jButton1;
     private javax.swing.JComboBox<String> jComboBox1;
@@ -208,6 +425,11 @@ this.dispose();// TODO add your handling code here:
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea journeyResults;
     private javax.swing.JTextField passenger;
+    private javax.swing.JTextField searchTransport;
     // End of variables declaration//GEN-END:variables
 }
