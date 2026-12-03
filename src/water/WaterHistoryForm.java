@@ -49,6 +49,7 @@ public class WaterHistoryForm extends javax.swing.JFrame {
         layoutLabelResult = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("EcoTracker — Water History and Reports");
 
         titleLb3.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
         titleLb3.setText("Water History and Reports");
