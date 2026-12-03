@@ -53,6 +53,7 @@ public class ApplianceForm extends javax.swing.JFrame {
         txtRecords = new javax.swing.JTextArea();
         btnSimulateSavings = new javax.swing.JButton();
         homeButton = new javax.swing.JButton();
+        btnSave = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("EcoTracker - Household Electricity");
@@ -103,6 +104,9 @@ public class ApplianceForm extends javax.swing.JFrame {
         homeButton.setText("Home");
         homeButton.addActionListener(this::homeButtonActionPerformed);
 
+        btnSave.setText("Save");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -135,7 +139,9 @@ public class ApplianceForm extends javax.swing.JFrame {
                                         .addComponent(jLabel6)
                                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                     .addGroup(layout.createSequentialGroup()
-                                        .addGap(151, 151, 151)
+                                        .addGap(58, 58, 58)
+                                        .addComponent(btnSave)
+                                        .addGap(18, 18, 18)
                                         .addComponent(btnAdd)
                                         .addGap(18, 18, 18)
                                         .addComponent(btnDisplayAll)
@@ -171,7 +177,8 @@ public class ApplianceForm extends javax.swing.JFrame {
                     .addComponent(btnAdd)
                     .addComponent(btnDisplayAll)
                     .addComponent(btnDelete)
-                    .addComponent(btnSearch))
+                    .addComponent(btnSearch)
+                    .addComponent(btnSave))
                 .addGap(32, 32, 32)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
@@ -336,6 +343,19 @@ if (deleted) {
     }   // TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed
 
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+     try {
+    manager.saveToFile();
+
+    javax.swing.JOptionPane.showMessageDialog(this,
+            "Appliances saved successfully.");
+
+} catch (java.io.IOException ex) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+            "Could not save appliances: " + ex.getMessage());
+}   // TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -365,6 +385,7 @@ if (deleted) {
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnDisplayAll;
+    private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnSimulateSavings;
     private javax.swing.JCheckBox chkHeater;
