@@ -17,7 +17,8 @@ public class WaterHistoryForm extends javax.swing.JFrame {
      * Creates new form WaterHistoryForm
      */
     public WaterHistoryForm() {
-        initComponents();
+      // Creates the fields and buttons.
+    initComponents();
     }
 
     /**
@@ -39,6 +40,10 @@ public class WaterHistoryForm extends javax.swing.JFrame {
         recordsButton = new javax.swing.JButton();
         generateButton = new javax.swing.JButton();
         backButton = new javax.swing.JButton();
+        searchButton = new javax.swing.JButton();
+        searchText = new javax.swing.JTextField();
+        saveButton = new javax.swing.JButton();
+        loadButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -48,9 +53,7 @@ public class WaterHistoryForm extends javax.swing.JFrame {
 
         endLb2.setText("End date ( DD-MM-YYYY )");
 
-        textLb1.setText("jTextField1");
-
-        textLb2.setText("jTextField2");
+        textLb2.setText(" ");
         textLb2.addActionListener(this::textLb2ActionPerformed);
 
         jTextArea1.setColumns(20);
@@ -58,62 +61,102 @@ public class WaterHistoryForm extends javax.swing.JFrame {
         resultArea.setViewportView(jTextArea1);
 
         recordsButton.setText("Display Records");
+        recordsButton.addActionListener(this::recordsButtonActionPerformed);
 
         generateButton.setText("Generate Report");
+        generateButton.addActionListener(this::generateButtonActionPerformed);
 
         backButton.setText("Back");
         backButton.addActionListener(this::backButtonActionPerformed);
+
+        searchButton.setText("Search");
+        searchButton.addActionListener(this::searchButtonActionPerformed);
+
+        searchText.setText(" ");
+        searchText.setToolTipText("Search by ID");
+
+        saveButton.setText("Save");
+        saveButton.addActionListener(this::saveButtonActionPerformed);
+
+        loadButton.setText("Load");
+        loadButton.addActionListener(this::loadButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(136, 136, 136)
+                .addComponent(titleLb3)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(94, 94, 94)
+                        .addComponent(resultArea, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(loadButton, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(saveButton, javax.swing.GroupLayout.Alignment.TRAILING)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(65, 65, 65)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(endLb2)
                             .addComponent(startLb1))
                         .addGap(51, 51, 51)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(textLb1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(textLb2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(33, 33, 33)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(textLb1, javax.swing.GroupLayout.DEFAULT_SIZE, 78, Short.MAX_VALUE)
+                            .addComponent(textLb2))
+                        .addGap(18, 18, 18)
+                        .addComponent(searchButton)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(searchText, javax.swing.GroupLayout.DEFAULT_SIZE, 65, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addContainerGap()
                         .addComponent(recordsButton)
-                        .addGap(32, 32, 32)
+                        .addGap(18, 18, 18)
                         .addComponent(generateButton)
-                        .addGap(39, 39, 39)
-                        .addComponent(backButton))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(136, 136, 136)
-                        .addComponent(titleLb3))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(94, 94, 94)
-                        .addComponent(resultArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(12, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(19, 19, 19))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(titleLb3)
-                .addGap(44, 44, 44)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(startLb1)
-                    .addComponent(textLb1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(20, 20, 20)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(44, 44, 44)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(startLb1)
+                            .addComponent(textLb1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(20, 20, 20))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(searchButton)
+                            .addComponent(searchText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(1, 1, 1)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(endLb2)
                     .addComponent(textLb2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addComponent(resultArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(recordsButton)
-                    .addComponent(generateButton)
-                    .addComponent(backButton))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(resultArea, javax.swing.GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE)
+                        .addGap(18, 18, 18))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(saveButton)
+                        .addGap(31, 31, 31)
+                        .addComponent(loadButton)
+                        .addGap(75, 75, 75)))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(recordsButton)
+                        .addComponent(generateButton))
+                    .addComponent(backButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
         );
 
         pack();
@@ -125,9 +168,122 @@ public class WaterHistoryForm extends javax.swing.JFrame {
 
     private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
         // TODO add your handling code here:
-        new WaterActivityForm().setVisible(true);
-dispose();
+    // Opens the water registration screen.
+    new WaterActivityForm().setVisible(true);
+
+    // Closes the history screen.
+    dispose();
     }//GEN-LAST:event_backButtonActionPerformed
+
+    private void recordsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_recordsButtonActionPerformed
+        // TODO add your handling code here:
+    // Shows all records from the same list used by the registration screen.
+    jTextArea1.setText(
+            WaterActivityForm.getManager().displayActivities());
+    }//GEN-LAST:event_recordsButtonActionPerformed
+
+    private void generateButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_generateButtonActionPerformed
+        // TODO add your handling code here:
+       try {
+        // Gets the dates entered by the user.
+        String startDate = textLb1.getText().trim();
+        String endDate = textLb2.getText().trim();
+
+        // Both dates are needed to create the report.
+        if (startDate.isEmpty() || endDate.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Enter the start and end dates.");
+            return;
+        }
+
+        // Asks the manager to create the report for this period.
+        String report = WaterActivityForm.getManager()
+                .generateReport(startDate, endDate);
+
+        // Shows the report in the text area.
+        jTextArea1.setText(report);
+
+    } catch (java.time.format.DateTimeParseException ex) {
+        // Shows a message if an entered or saved date is incorrect.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Check the report dates and recorded activity dates. "
+                        + "Use valid dates in DD-MM-YYYY format.");
+
+    } catch (IllegalArgumentException ex) {
+        // Shows the manager's message if the dates are in the wrong order.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, ex.getMessage());
+    }
+    }//GEN-LAST:event_generateButtonActionPerformed
+
+    private void searchButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchButtonActionPerformed
+        // TODO add your handling code here:
+         try {
+        // Gets the ID entered by the user.
+        int id = Integer.parseInt(searchText.getText().trim());
+
+        // Asks the manager to find the record.
+        WaterActivity activity =
+                WaterActivityForm.getManager().searchActivity(id);
+
+        if (activity != null) {
+            // Shows the details of the record.
+            jTextArea1.setText(activity.displayInfo());
+        } else {
+            // Tells the user that the record was not found.
+            jTextArea1.setText("Record not found.");
+        }
+
+    } catch (NumberFormatException ex) {
+        // Shows a message if the ID is missing or incorrect.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Enter a valid record ID.");
+    }
+    }//GEN-LAST:event_searchButtonActionPerformed
+
+    private void saveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveButtonActionPerformed
+        // TODO add your handling code here:
+      try {
+        // Asks the manager to save all records to the file.
+        WaterActivityForm.getManager().saveToFile();
+
+        // Confirms that the records were saved.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Records saved successfully.");
+
+    } catch (java.io.IOException ex) {
+        // Shows a message if the records could not be saved.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Could not save the file: " + ex.getMessage());
+    }
+    }//GEN-LAST:event_saveButtonActionPerformed
+
+    private void loadButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loadButtonActionPerformed
+        // TODO add your handling code here:
+        try {
+        // Asks the manager to read the saved records.
+        WaterActivityForm.getManager().loadFromFile();
+
+        // Shows the records that were loaded.
+        jTextArea1.setText(
+                WaterActivityForm.getManager().displayActivities());
+
+        // Confirms that the records were loaded.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Records loaded successfully.");
+
+    } catch (java.io.FileNotFoundException ex) {
+        // Explains what to do if no saved file exists.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "No saved file found. Save some records first.");
+
+    } catch (java.io.IOException | ClassNotFoundException ex) {
+        // Shows a message if the file could not be read.
+        javax.swing.JOptionPane.showMessageDialog(
+                this, "Could not load the file: " + ex.getMessage());
+    }
+    }//GEN-LAST:event_loadButtonActionPerformed
+
 
     /**
      * @param args the command line arguments
@@ -150,8 +306,9 @@ dispose();
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new WaterHistoryForm().setVisible(true));
+    // Opens the history and reports screen.
+    java.awt.EventQueue.invokeLater(
+            () -> new WaterHistoryForm().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -159,8 +316,12 @@ dispose();
     private javax.swing.JLabel endLb2;
     private javax.swing.JButton generateButton;
     private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JButton loadButton;
     private javax.swing.JButton recordsButton;
     private javax.swing.JScrollPane resultArea;
+    private javax.swing.JButton saveButton;
+    private javax.swing.JButton searchButton;
+    private javax.swing.JTextField searchText;
     private javax.swing.JLabel startLb1;
     private javax.swing.JTextField textLb1;
     private javax.swing.JTextField textLb2;

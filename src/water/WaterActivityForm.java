@@ -1,8 +1,18 @@
 package water;
 
 
+// Opens the main menu and the history screen.
 import app.EcoTracker;
 import water.WaterHistoryForm;
+
+// Shows messages to the user.
+import javax.swing.JOptionPane;
+
+// Checks dates and their format.
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -14,15 +24,19 @@ import water.WaterHistoryForm;
  * @author lfscardoso
  */
 public class WaterActivityForm extends javax.swing.JFrame {
+// Uses the same list when the water screen is opened again.
+    private static WaterActivityManager manager =
+        new WaterActivityManager();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(WaterActivityForm.class.getName());
 
-    /**
-     * Creates new form WaterActivityForm
-     */
     public WaterActivityForm() {
-        initComponents();
-    }
+    // Creates the fields and buttons.
+    initComponents();
+
+    // Sets the heating fields for the selected water type.
+    updateHotWaterFields();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -51,10 +65,10 @@ public class WaterActivityForm extends javax.swing.JFrame {
         emissionLb8 = new javax.swing.JLabel();
         textLb8 = new javax.swing.JTextField();
         addButton = new javax.swing.JButton();
-        searchButton = new javax.swing.JButton();
         deleteButton = new javax.swing.JButton();
         ReportsButton = new javax.swing.JButton();
         homeButton = new javax.swing.JButton();
+        textDel = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -62,15 +76,21 @@ public class WaterActivityForm extends javax.swing.JFrame {
 
         recordLb1.setText("Record ID");
 
+        textLb1.setToolTipText("Enter a number");
         textLb1.addActionListener(this::textLb1ActionPerformed);
 
         dateLb2.setText("Date (DD-MM-YYYY)");
 
+        textLb2.setToolTipText("Enter a date as DD-MM-YYYY");
         textLb2.addActionListener(this::textLb2ActionPerformed);
 
         durationLb3.setText("Duration(min)");
 
+        textLb3.setToolTipText("Enter a number");
+
         volumeLb4.setText("Water volume ( litres )");
+
+        textLb4.setToolTipText("Enter a number");
 
         typeLb5.setText("Water type");
 
@@ -79,15 +99,21 @@ public class WaterActivityForm extends javax.swing.JFrame {
 
         inicialLb6.setText("Initial Temp( °C )");
 
+        textLb6.setToolTipText("Enter a number, use a dot for decimals");
+
         finalLb7.setText("Final Temp ( °C )");
+
+        textLb7.setToolTipText("Enter a number, use a dot for decimals");
 
         emissionLb8.setText("Emission factor (kg CO2e/kWh)");
 
-        addButton.setText("Add");
+        textLb8.setToolTipText("Enter a number, use a dot for decimals");
 
-        searchButton.setText("Search");
+        addButton.setText("Add");
+        addButton.addActionListener(this::addButtonActionPerformed);
 
         deleteButton.setText("Delete");
+        deleteButton.addActionListener(this::deleteButtonActionPerformed);
 
         ReportsButton.setText("History and Reports");
         ReportsButton.addActionListener(this::ReportsButtonActionPerformed);
@@ -95,22 +121,16 @@ public class WaterActivityForm extends javax.swing.JFrame {
         homeButton.setText("Home");
         homeButton.addActionListener(this::homeButtonActionPerformed);
 
+        textDel.setToolTipText("Enter a ID");
+        textDel.addActionListener(this::textDelActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createSequentialGroup()
-                            .addContainerGap()
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(recordLb1)
-                                .addComponent(dateLb2))
-                            .addGap(19, 19, 19)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(textLb1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(textLb2, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(addButton, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -120,19 +140,30 @@ public class WaterActivityForm extends javax.swing.JFrame {
                                 .addContainerGap()
                                 .addComponent(typeLb5)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(comboLb5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(comboLb5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(textDel, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(durationLb3)
-                                .addGap(63, 63, 63))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(recordLb1)
+                                    .addComponent(dateLb2))
+                                .addGap(19, 19, 19)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(textLb1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(textLb2, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(36, 36, 36))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(volumeLb4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(textLb4, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(textLb3, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(durationLb3)
+                                    .addComponent(volumeLb4))
+                                .addGap(12, 12, 12)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(textLb3, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(textLb4, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -156,9 +187,7 @@ public class WaterActivityForm extends javax.swing.JFrame {
                                     .addComponent(textLb8)
                                     .addComponent(textLb7)))
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(ReportsButton)
-                                    .addComponent(searchButton))
+                                .addComponent(ReportsButton)
                                 .addGap(0, 0, Short.MAX_VALUE)))
                         .addContainerGap())))
             .addGroup(layout.createSequentialGroup()
@@ -192,7 +221,7 @@ public class WaterActivityForm extends javax.swing.JFrame {
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(emissionLb8, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(textLb8, javax.swing.GroupLayout.Alignment.LEADING)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(9, 9, 9)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(volumeLb4)
                     .addComponent(textLb4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -204,7 +233,9 @@ public class WaterActivityForm extends javax.swing.JFrame {
                             .addComponent(comboLb5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(deleteButton)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(deleteButton)
+                                .addComponent(textDel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(homeButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(16, 16, 16))
                     .addGroup(layout.createSequentialGroup()
@@ -214,10 +245,8 @@ public class WaterActivityForm extends javax.swing.JFrame {
                                 .addComponent(addButton, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(31, 31, 31)
-                                .addComponent(ReportsButton)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(searchButton)))
-                        .addContainerGap(29, Short.MAX_VALUE))))
+                                .addComponent(ReportsButton)))
+                        .addContainerGap(26, Short.MAX_VALUE))))
         );
 
         pack();
@@ -225,6 +254,9 @@ public class WaterActivityForm extends javax.swing.JFrame {
 
     private void comboLb5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboLb5ActionPerformed
         // TODO add your handling code here:
+    // Updates the heating fields when the user changes the water type.
+    updateHotWaterFields();
+        
     }//GEN-LAST:event_comboLb5ActionPerformed
 
     private void textLb1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textLb1ActionPerformed
@@ -233,20 +265,169 @@ public class WaterActivityForm extends javax.swing.JFrame {
 
     private void homeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeButtonActionPerformed
         // TODO add your handling code here:
-        new EcoTracker().setVisible(true);
-dispose();
+        // Opens the main menu.
+    new EcoTracker().setVisible(true);
+
+    // Closes the current window.
+    dispose();
     }//GEN-LAST:event_homeButtonActionPerformed
 
     private void ReportsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButtonActionPerformed
         // TODO add your handling code here:
-        new WaterHistoryForm().setVisible(true);
-dispose();
+       // Opens the history and reports screen.
+    new WaterHistoryForm().setVisible(true);
+
+    // Closes the current window.
+    dispose();
     }//GEN-LAST:event_ReportsButtonActionPerformed
 
     private void textLb2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textLb2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_textLb2ActionPerformed
 
+    private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
+        // TODO add your handling code here:
+    try {
+    // Gets the ID entered by the user.
+    int id = Integer.parseInt(textLb1.getText().trim());
+
+    // Gets the date.
+    String date = textLb2.getText().trim();
+
+    // Gets the duration and water volume.
+    double duration = Double.parseDouble(textLb3.getText().trim());
+    double volume = Double.parseDouble(textLb4.getText().trim());
+
+    // These values must be greater than zero.
+    if (id <= 0 || duration <= 0 || volume <= 0) {
+        JOptionPane.showMessageDialog(
+                this, "ID, duration and volume must be greater than zero.");
+        return;
+    }
+
+    // Checks if another record already has this ID.
+    if (manager.searchActivity(id) != null) {
+        JOptionPane.showMessageDialog(this, "This ID already exists.");
+        return;
+    }
+
+    // Sets the date format used in the application.
+    DateTimeFormatter format = DateTimeFormatter
+            .ofPattern("dd-MM-uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
+
+    // Checks if the date is valid.
+    LocalDate.parse(date, format);
+
+    // Will hold the cold or hot water record.
+    WaterActivity activity;
+
+    // Checks if the user selected hot water.
+    if ("Hot water".equals(comboLb5.getSelectedItem())) {
+
+        // Gets the water temperatures.
+        double initialTemperature =
+                Double.parseDouble(textLb6.getText().trim());
+
+        double finalTemperature =
+                Double.parseDouble(textLb7.getText().trim());
+
+        // Gets the emission factor.
+        double emissionFactor =
+                Double.parseDouble(textLb8.getText().trim());
+
+        // Checks if the heating values are suitable.
+        if (initialTemperature < 0
+                || finalTemperature > 100
+                || finalTemperature < initialTemperature
+                || emissionFactor < 0) {
+
+            JOptionPane.showMessageDialog(
+                    this, "Check the heating values: temperatures from 0 to 100 C, "
+                            + "final temperature at least equal to initial, "
+                            + "and a non-negative emission factor.");
+            return;
+        }
+
+        // Creates the hot water record.
+        activity = new HotWaterActivity(
+                id, date, duration, volume,
+                initialTemperature, finalTemperature, emissionFactor);
+
+    } else {
+
+        // Creates the cold water record.
+        activity = new WaterActivity(id, date, duration, volume);
+    }
+
+    // Adds the record to the list.
+    manager.addActivity(activity);
+
+    // Tells the user that the record was added.
+    JOptionPane.showMessageDialog(this, "Record added successfully.");
+
+} catch (NumberFormatException ex) {
+
+    // Shows a message if a number is missing or incorrect.
+    JOptionPane.showMessageDialog(
+            this, "Fill in the numeric fields correctly. Use a dot for decimals.");
+
+} catch (DateTimeParseException ex) {
+
+    // Shows a message if the date is missing or incorrect.
+    JOptionPane.showMessageDialog(
+            this, "Enter a valid date in DD-MM-YYYY format.");
+}
+
+
+    }//GEN-LAST:event_addButtonActionPerformed
+
+    private void textDelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_textDelActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_textDelActionPerformed
+
+    private void deleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteButtonActionPerformed
+        // TODO add your handling code here:
+    try {
+    // Gets the ID entered by the user.
+    int id = Integer.parseInt(textDel.getText().trim());
+
+    // Asks the manager to delete the record.
+    boolean deleted = manager.deleteActivity(id);
+
+    if (deleted) {
+        // Confirms that the record was deleted.
+        JOptionPane.showMessageDialog(
+                this, "Record deleted successfully.");
+    } else {
+        // Tells the user that the record was not found.
+        JOptionPane.showMessageDialog(
+                this, "Record not found.");
+    }
+
+} catch (NumberFormatException ex) {
+    // Shows a message if the ID is missing or incorrect.
+    JOptionPane.showMessageDialog(
+            this, "Enter a valid record ID.");
+}
+    }//GEN-LAST:event_deleteButtonActionPerformed
+
+    private void updateHotWaterFields() {
+    // Checks if the user selected hot water.
+    boolean hotWater =
+            "Hot water".equals(comboLb5.getSelectedItem());
+
+    // Allows the user to enter heating values only for hot water.
+    textLb6.setEnabled(hotWater);
+    textLb7.setEnabled(hotWater);
+    textLb8.setEnabled(hotWater);
+}
+
+    public static WaterActivityManager getManager() {
+    // Lets the history screen use the same manager and records.
+        return manager;
+}
+    
     /**
      * @param args the command line arguments
      */
@@ -269,8 +450,10 @@ dispose();
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new WaterActivityForm().setVisible(true));
-    }
+      // Opens the water registration window.
+    java.awt.EventQueue.invokeLater(
+            () -> new WaterActivityForm().setVisible(true));
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton ReportsButton;
@@ -284,7 +467,7 @@ dispose();
     private javax.swing.JButton homeButton;
     private javax.swing.JLabel inicialLb6;
     private javax.swing.JLabel recordLb1;
-    private javax.swing.JButton searchButton;
+    private javax.swing.JTextField textDel;
     private javax.swing.JTextField textLb1;
     private javax.swing.JTextField textLb2;
     private javax.swing.JTextField textLb3;
