@@ -9,7 +9,7 @@ package transport;
  *
  * @author gabri
  */
-public class Journey {
+public class Journey implements CalculateCo2 {
     private String transportType;
     private double distanceKm;
     private double emissionFactor;
@@ -44,6 +44,7 @@ public class Journey {
         this.emissionFactor = emissionFactor;
     }
     
+    @Override
     public double calculateEmissions(){
         
         if ("Walking".equalsIgnoreCase(transportType) || "Bike".equalsIgnoreCase(transportType)){ //makes an exception for Walking and Bike transport due to the fact they will not emit CO2
