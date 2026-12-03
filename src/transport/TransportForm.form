@@ -48,7 +48,7 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace min="0" pref="83" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="1" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
                               <Group type="103" groupAlignment="1" attributes="0">
@@ -239,7 +239,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel5">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Passengers (Car):"/>
+        <Property name="text" type="java.lang.String" value="Occupants (Car):"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="passenger">
@@ -342,7 +342,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel7">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Only appliable for cars"/>
+        <Property name="text" type="java.lang.String" value="Only appliable for cars, if it is not a car, enter 0"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel8">

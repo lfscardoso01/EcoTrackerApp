@@ -83,7 +83,7 @@ public class TransportForm extends javax.swing.JFrame {
 
         emission.addActionListener(this::emissionActionPerformed);
 
-        jLabel5.setText("Passengers (Car):");
+        jLabel5.setText("Occupants (Car):");
 
         passenger.setText("1");
         passenger.addActionListener(this::passengerActionPerformed);
@@ -117,7 +117,7 @@ public class TransportForm extends javax.swing.JFrame {
         btnDeleteJourney.setText("Delete Journey");
         btnDeleteJourney.addActionListener(this::btnDeleteJourneyActionPerformed);
 
-        jLabel7.setText("Only appliable for cars");
+        jLabel7.setText("Only appliable for cars, if it is not a car, enter 0");
 
         jLabel8.setText("Journey to delete");
 
@@ -159,7 +159,7 @@ public class TransportForm extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 83, Short.MAX_VALUE)
+                        .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
