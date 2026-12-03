@@ -69,7 +69,7 @@ public class EcoTracker extends javax.swing.JFrame {
         TransportButton.setText("Transport");
         TransportButton.addActionListener(this::TransportButtonActionPerformed);
 
-        eletricityButton.setBackground(new java.awt.Color(161, 98, 7));
+        eletricityButton.setBackground(new java.awt.Color(255, 153, 0));
         eletricityButton.setForeground(new java.awt.Color(255, 255, 255));
         eletricityButton.setText("Electricity");
         eletricityButton.addActionListener(this::eletricityButtonActionPerformed);
